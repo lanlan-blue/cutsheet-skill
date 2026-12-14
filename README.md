@@ -1,10 +1,31 @@
-# CutSheet
+<h1 align="center"><img src="docs/assets/cutsheet.jpg" alt="CutSheet" width="100%"></h1>
 
-[English](README.en.md) · [15 秒原版](examples/night-walk.md) · [12 秒改剪](examples/night-walk-12s.md) · [JSON 格式](skills/cutsheet/references/format.md)
+<p align="center">
+  <a href="README.en.md">English</a> &nbsp; · &nbsp;
+  <a href="https://github.com/lanlan-blue/cutsheet-skill/releases/latest/download/cutsheet.zip"><strong>下载 Codex Skill</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/lanlan-blue/cutsheet-skill/archive/refs/heads/main.zip">下载完整仓库</a> &nbsp; · &nbsp;
+  <a href="https://github.com/lanlan-blue/cutsheet-skill/releases/latest">版本说明</a>
+</p>
 
-把素材清单和故事想法变成一份能照着剪的短片剪辑单。Codex 用 CutSheet 安排镜头、旁白和声音，输出可编辑的 Markdown 和可检查的 JSON。随附的 Python 工具可以独立校验时间线、导出 Markdown，无需模型或第三方包。
+**用一句话和一份素材清单，排出每一秒怎么剪。** CutSheet 是一个 Codex Skill，帮你安排画面、旁白和声音，交付可编辑的 Markdown 剪辑单和可校验的 JSON 时间线。无需上传原片。
 
-例如，给一段站台视频和一张街灯照片，12 秒的《末班车之后》可以这样剪。
+[安装到 Codex](#在-codex-中使用) · [复制提示词](#可直接试用的提示词) · [用 Python 试跑](#试跑) · [JSON 格式](skills/cutsheet/references/format.md)
+
+## 一段站台视频，一张街灯照片，怎么剪出 12 秒？
+
+> 把《末班车之后》从 15 秒改成 12 秒，保留三个镜头。让观众先听见「末班车走了」，再看见街灯。片名留到最后。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/night-walk-zh.png">
+  <img src="docs/assets/night-walk-zh.gif" alt="末班车之后的剪辑计划。第 3 秒旁白进入，第 3.5 秒切到街灯，第 8.5 秒淡入片名，第 12 秒结束。" width="100%">
+</picture>
+
+[对照 15 秒原版](examples/night-walk.md) · [查看 12 秒剪辑单](examples/night-walk-12s.md) · [查看原始 JSON](examples/night-walk-12s.json) · [静态时间线](docs/assets/night-walk-zh.png)
+
+旁白在第 **3 秒** 开始，画面在第 **3.5 秒** 才切走。声音先行半秒，把站台和街道连在一起。
+
+<details>
+<summary>展开逐镜画面与声音安排</summary>
 
 | 成片时间 | 画面 | 声音 |
 | --- | --- | --- |
@@ -12,37 +33,15 @@
 | 3.5–8.5 秒 | 切到街灯照片，缓慢推近 | 接完上句，停一拍，再说「还好，街灯陪我走。」 |
 | 8.5–12 秒 | 停止推近，淡入片名 | 环境声淡出至静音 |
 
-两版样例都完全虚构。CutSheet 不渲染或上传视频。校验器只读取指定的 JSON，无需联网。
+</details>
 
-## 试跑
-
-下载并解压仓库，或克隆后进入仓库根目录。需要 Python 3.9+。Windows 上可用 `py -3` 代替 `python3`。无需先安装 Skill。
-
-1. 验证 15 秒原版《末班车之后》。
-
-   ```bash
-   python3 cutcheck.py examples/night-walk.json
-   ```
-
-   预期输出为 `OK: 3 shots, 15000 ms`。
-
-2. 用同一组虚构素材（站台视频和街灯照片）改写一份 3 个镜头、总长 12 秒的时间线。保留 `assets`，把 `duration_ms` 改为 `12000`，调整镜头起止时间、旁白和待确认事项。另存为 `examples/night-walk-12s.json`，不要覆盖原版。仓库已附上[这份改写结果](examples/night-walk-12s.json)，可直接验证。想自己练习时，可另存到 `output/` 下并替换下一步的路径。
-
-3. 验证 12 秒新版。
-
-   ```bash
-   python3 cutcheck.py examples/night-walk-12s.json
-   ```
-
-   预期输出为 `OK: 3 shots, 12000 ms`。
-
-验证通过只代表时间线结构合规，实际取段和声音衔接仍需人工确认。
+示例素材完全虚构。上图按 JSON 的切点绘制，仅演示剪辑计划。CutSheet 不渲染或上传视频。
 
 ## 在 Codex 中使用
 
 **临时试用**时，在仓库根目录打开 Codex，让它读取 [skills/cutsheet/SKILL.md](skills/cutsheet/SKILL.md) 并按下方示例工作，无需修改配置。
 
-**如果拿到的是独立安装包 `cutsheet.zip`**，无需下载整个仓库。把 ZIP 放到要剪片的项目根目录，在该目录中运行以下命令。这里的安装仅影响当前项目。如果已有同名目录，请先检查版本。
+**安装到单个项目**时，下载 [`cutsheet.zip`](https://github.com/lanlan-blue/cutsheet-skill/releases/latest/download/cutsheet.zip)，放到项目根目录，按操作系统选择下面的命令。已有同名目录时请先检查版本。
 
 macOS / Linux
 
@@ -59,7 +58,10 @@ Expand-Archive -LiteralPath .\cutsheet.zip -DestinationPath .\.agents\skills
 
 安装后检查 `.agents/skills/cutsheet/SKILL.md`。ZIP 已含 `cutsheet/` 这一层，解压目标选 `skills/` 即可。在 Codex 中打开这个项目并使用下方提示词。
 
-**如果拿到的是完整仓库**，把整个 `skills/cutsheet` 目录复制到一个[Codex 技能目录](https://developers.openai.com/codex/skills/)。目标已有同名目录时先检查版本，避免直接覆盖。
+<details>
+<summary>从完整仓库安装，或在所有项目里使用</summary>
+
+把整个 `skills/cutsheet` 目录复制到一个[Codex 技能目录](https://developers.openai.com/codex/skills/)。目标已有同名目录时先检查版本，避免直接覆盖。
 
 | 使用范围 | 复制后应有的文件 |
 | --- | --- |
@@ -72,6 +74,8 @@ Expand-Archive -LiteralPath .\cutsheet.zip -DestinationPath .\.agents\skills
 mkdir -p "$HOME/.agents/skills"
 test ! -e "$HOME/.agents/skills/cutsheet" && cp -R skills/cutsheet "$HOME/.agents/skills/"
 ```
+
+</details>
 
 在 Codex 中输入 `$cutsheet` 调用。如果没有出现，确认 `SKILL.md` 与 `scripts/`、`references/` 在同一级目录后重启 Codex。卸载时移除复制过去的 `cutsheet` 目录即可。
 
@@ -87,6 +91,30 @@ $cutsheet 请做一版 12 秒、3 个镜头的《末班车之后》，从错过�
 ```
 
 换成自己的故事时，给出素材 ID、类型、已知时长、目标时长和声音限制即可。未核实的取段放进 `checks`。提交公开问题时请用虚构 ID 和脱敏描述，避免分享私人素材、绝对路径和未公开文案。
+
+## 试跑
+
+使用 Python 3.9+ 即可离线校验，无需安装第三方包或调用模型。[下载完整仓库](https://github.com/lanlan-blue/cutsheet-skill/archive/refs/heads/main.zip) 并解压，进入仓库根目录。Windows 上可用 `py -3` 代替 `python3`。无需先安装 Skill。
+
+1. 验证 15 秒原版《末班车之后》。
+
+   ```bash
+   python3 cutcheck.py examples/night-walk.json
+   ```
+
+   预期输出为 `OK: 3 shots, 15000 ms`。
+
+2. 查看用同一组虚构素材改写的 [12 秒版](examples/night-walk-12s.json)。它保留了原版的 `assets`，调整了 3 个镜头的起止时间、旁白和待确认事项，将 `duration_ms` 设为 `12000`，另存为 `examples/night-walk-12s.json`。自己练习时请另存副本，不覆盖原版。
+
+3. 验证 12 秒新版。
+
+   ```bash
+   python3 cutcheck.py examples/night-walk-12s.json
+   ```
+
+   预期输出为 `OK: 3 shots, 12000 ms`。
+
+验证通过只代表时间线结构合规，实际取段和声音衔接仍需人工确认。
 
 ## 校验和导出
 

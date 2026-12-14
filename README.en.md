@@ -1,12 +1,32 @@
-# CutSheet
+<h1 align="center"><img src="docs/assets/cutsheet.jpg" alt="CutSheet" width="100%"></h1>
 
-[中文](README.md) · [Shot list](examples/night-walk-12s.md) · [JSON reference and worked example](skills/cutsheet/references/format.md)
+<p align="center">
+  <a href="README.md">简体中文</a> &nbsp; · &nbsp;
+  <a href="https://github.com/lanlan-blue/cutsheet-skill/releases/latest/download/cutsheet.zip"><strong>Download the Codex skill</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/lanlan-blue/cutsheet-skill/archive/refs/heads/main.zip">Download source & examples</a> &nbsp; · &nbsp;
+  <a href="https://github.com/lanlan-blue/cutsheet-skill/releases/latest">Release notes</a>
+</p>
 
-Turn a clip inventory and a story into a timed edit. The Codex skill plans picture cuts, voiceover and sound cues. Its offline Python checker validates the JSON and exports an editable Markdown shot list. No media files, model or third-party packages are needed to run the checker.
+**Plan every cut from a clip list and a short brief.** CutSheet is a Codex skill for timing picture cuts, voiceover and sound cues. It produces an editable Markdown shot list and a JSON timeline you can check offline with Python.
+
+[Install in Codex](#use-in-codex) · [Try the checker](#try-the-checker) · [JSON format](skills/cutsheet/references/format.md)
+
+## One platform clip, one streetlight photo, twelve seconds
+
+> Shorten *After the Last Train* from 15 seconds to 12. Keep three shots. Let us hear “The last train is gone” before we see the streetlight. Save the title for the end.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/night-walk-en.png">
+  <img src="docs/assets/night-walk-en.gif" alt="Voiceover starts at 3 seconds. Cut from the platform to the streetlight at 3.5 seconds. Fade in the title at 8.5 seconds. End at 12 seconds." width="100%">
+</picture>
+
+[Original shot list](examples/night-walk.md) · [12-second edit](examples/night-walk-12s.md) · [Source JSON](examples/night-walk-12s.json) · [Static timeline](docs/assets/night-walk-en.png)
+
+The voiceover starts **half a second before the picture changes**. That small overlap connects the platform to the street. The animation illustrates the fictional plan using its JSON cut points. CutSheet does not render or upload video.
 
 ## Try the checker
 
-From the extracted repository root, use Python 3.9+ (`py -3` on Windows).
+[Download the repository](https://github.com/lanlan-blue/cutsheet-skill/archive/refs/heads/main.zip) and extract it. From the repository root, use Python 3.9+ (`py -3` on Windows).
 
 ```sh
 python3 cutcheck.py examples/night-walk.json
@@ -22,7 +42,7 @@ The checker exits with 0 for a valid timeline, 1 for structural errors or 2 for 
 
 ## Use in Codex
 
-If you have the standalone `cutsheet.zip`, place it at the root of a fresh project. Run `unzip -n cutsheet.zip -d .agents/skills` on macOS/Linux (create `.agents/skills` first) or `Expand-Archive -LiteralPath .\cutsheet.zip -DestinationPath .\.agents\skills` in PowerShell. The archive already includes the `cutsheet/` folder. Open the project in Codex.
+Download [`cutsheet.zip`](https://github.com/lanlan-blue/cutsheet-skill/releases/latest/download/cutsheet.zip) and place it at the root of a fresh project. Run `unzip -n cutsheet.zip -d .agents/skills` on macOS/Linux (create `.agents/skills` first) or `Expand-Archive -LiteralPath .\cutsheet.zip -DestinationPath .\.agents\skills` in PowerShell. The archive already includes the `cutsheet/` folder. Open the project in Codex.
 
 If you have the full repository, open it and ask Codex to follow [SKILL.md](skills/cutsheet/SKILL.md), or copy the entire `skills/cutsheet` folder into your project's `.agents/skills/` or your personal `~/.agents/skills/` directory. Check for existing copies first. The resulting path should end in `.agents/skills/cutsheet/SKILL.md`. Restart Codex if the skill does not appear. See [Codex skill locations](https://developers.openai.com/codex/skills/).
 
