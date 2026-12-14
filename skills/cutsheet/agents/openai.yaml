@@ -1,0 +1,4 @@
+interface:
+  display_name: "CutSheet"
+  short_description: "Plan timed video edits with shot lists and sound cues"
+  default_prompt: "Use $cutsheet to turn my clip list into a timed edit with a Markdown shot list and validated JSON."

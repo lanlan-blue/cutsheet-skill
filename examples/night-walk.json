@@ -1,0 +1,39 @@
+{
+  "title": "末班车之后（虚构示例）",
+  "duration_ms": 15000,
+  "assets": {
+    "platform": {
+      "kind": "video",
+      "duration_ms": 9000
+    },
+    "street": {
+      "kind": "still"
+    }
+  },
+  "shots": [
+    {
+      "start_ms": 0,
+      "end_ms": 4000,
+      "asset": "platform",
+      "visual": "用一段稳定的站台远景",
+      "audio": "环境声，不加配乐"
+    },
+    {
+      "start_ms": 4000,
+      "end_ms": 10000,
+      "asset": "street",
+      "visual": "静态切到街灯照片",
+      "audio": "旁白：最后一班车走了，街灯还亮着。"
+    },
+    {
+      "start_ms": 10000,
+      "end_ms": 15000,
+      "asset": "street",
+      "visual": "在同一张照片上出片名",
+      "audio": "环境声淡出"
+    }
+  ],
+  "checks": [
+    "从站台视频手动挑选 4 秒稳定画面；实际取段未确认。"
+  ]
+}
